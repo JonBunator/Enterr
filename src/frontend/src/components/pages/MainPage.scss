@@ -2,13 +2,13 @@
   width: 100%;
   max-width: var(--content-max-width);
   height: 100%;
-  max-height: 836px;
+  max-height: 880px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 24px;
 
-  padding: 16px;
+  padding: 8px 16px;
 
   .main-page-section {
     display: flex;

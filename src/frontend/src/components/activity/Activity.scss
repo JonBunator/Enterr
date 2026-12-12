@@ -16,7 +16,11 @@
     .MuiDataGrid-cell {
       display: flex;
       align-items: center;
-      height: 55px;
+    }
+
+
+    .MuiDataGrid-filler > div {
+      border-top: none;
     }
   }
 
