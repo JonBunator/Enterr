@@ -21,7 +21,9 @@ const INITIAL_RECONNECT_DELAY = 1000
 const MAX_RECONNECT_DELAY = 10000
 
 function getSocketUrl() {
-  const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
+  const protocol = window.location.protocol === 'https:'
+    ? 'wss'
+    : 'ws'
   return `${protocol}://${window.location.host}/api/ws`
 }
 

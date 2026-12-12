@@ -9,6 +9,12 @@
       "automergeType": "branch",
       "matchCurrentVersion": "!/^0/",
       "matchUpdateTypes": ["minor", "patch", "digest"]
+    },
+    {
+      "description": "Python in CI has to match the version installed in src/Dockerfile",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["python"],
+      "enabled": false
     }
   ]
 }

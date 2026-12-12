@@ -24,7 +24,9 @@ export default function ReactQueryProvider({ children }: ReactQueryProviderProps
     // Invalidate queries when websocket events occur
 
     const disposeLoginDataChanged = on('login_data_changed', async () => {
-      await queryClient.invalidateQueries({ queryKey: ['websites'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['websites'],
+      })
     })
 
     const disposeActionHistoryChanged = on('action_history_changed', async (data: { action_history_id: number, website_id: number }) => {
@@ -41,7 +43,9 @@ export default function ReactQueryProvider({ children }: ReactQueryProviderProps
     })
 
     const disposeNotificationsChanged = on('notifications_changed', async () => {
-      await queryClient.invalidateQueries({ queryKey: ['notifications'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['notifications'],
+      })
     })
 
     return () => {

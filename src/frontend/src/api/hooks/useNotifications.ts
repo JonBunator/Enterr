@@ -21,7 +21,9 @@ export function useAddNotification() {
   return useMutation({
     mutationFn: api.addNotification,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['notifications'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['notifications'],
+      })
     },
   })
 }
@@ -31,7 +33,9 @@ export function useEditNotification() {
   return useMutation({
     mutationFn: api.editNotification,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['notifications'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['notifications'],
+      })
     },
   })
 }
@@ -41,7 +45,9 @@ export function useDeleteNotification() {
   return useMutation({
     mutationFn: api.deleteNotification,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['notifications'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['notifications'],
+      })
     },
   })
 }

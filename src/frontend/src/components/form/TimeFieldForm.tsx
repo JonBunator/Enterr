@@ -52,14 +52,24 @@ export default function TimeFieldForm(props: TimeFieldFormProps) {
     }
     setError(error)
     return error === ''
-  }, [onValidate, required, validationValue, value])
+  }, [
+    onValidate,
+    required,
+    validationValue,
+    value,
+  ])
 
   useEffect(() => {
     subscribe({ identifier, callback: validate })
     return () => {
       unsubscribe(identifier)
     }
-  }, [identifier, subscribe, unsubscribe, validate])
+  }, [
+    identifier,
+    subscribe,
+    unsubscribe,
+    validate,
+  ])
 
   return (
     <TimeField
@@ -67,8 +77,12 @@ export default function TimeFieldForm(props: TimeFieldFormProps) {
       required={required}
       value={value}
       onChange={time => handleChange(time)}
-      helperText={error === '' ? helperText : error}
-      slotProps={{ textField: { error: error !== '' } }}
+      helperText={error === ''
+        ? helperText
+        : error}
+      slotProps={{
+        textField: { error: error !== '' },
+      }}
     />
   )
 }

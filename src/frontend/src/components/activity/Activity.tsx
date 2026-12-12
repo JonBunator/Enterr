@@ -48,7 +48,9 @@ export default function Activity(props: ActivityProps) {
     const backendField = fieldMapping[sort.field]
     if (!backendField)
       return undefined
-    const prefix = sort.sort === 'desc' ? '-' : '+'
+    const prefix = sort.sort === 'desc'
+      ? '-'
+      : '+'
     return `${prefix}${backendField}`
   }, [sortModel])
 

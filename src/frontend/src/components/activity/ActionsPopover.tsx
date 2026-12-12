@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { AddEditWebsiteRef } from './AddEditWebsite.tsx'
 import type { ChangeWebsite } from './model.ts'
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/16/solid'
@@ -21,7 +22,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material'
-import React, { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useAddManualLogin, useDeleteWebsite, useEditWebsite, useTriggerAutomaticLogin, useWebsite } from '../../api/hooks'
 import ApprovalDialog from '../ApprovalDialog.tsx'
 import { useSnackbar } from '../provider/SnackbarProvider.tsx'
@@ -127,7 +128,10 @@ export default function ActionsPopover(props: ActionsPopoverProps) {
     const paused = !editWebsiteValue.paused
     loading(`${paused ? 'Pausing' : 'Resuming'} website login...`)
     try {
-      await editMutation.mutateAsync({ id: websiteId, website: { paused } })
+      await editMutation.mutateAsync({
+        id: websiteId,
+        website: { paused },
+      })
       success(`Website login successfully ${paused ? 'paused' : 'resumed'}`)
     }
     catch (e) {

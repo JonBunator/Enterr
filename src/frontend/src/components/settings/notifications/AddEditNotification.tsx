@@ -149,12 +149,16 @@ export default function AddEditNotification(props: AddEditNotificationProps) {
         />
         <div>
           <Typography variant="h6">
-            {isCreation() ? 'Add' : 'Edit'}
+            {isCreation()
+              ? 'Add'
+              : 'Edit'}
             {' '}
             Notification
           </Typography>
           <Typography sx={{ color: 'text.secondary', fontSize: 14 }}>
-            {isCreation() ? 'Configure a new notification' : 'Edit an existing notification'}
+            {isCreation()
+              ? 'Configure a new notification'
+              : 'Edit an existing notification'}
           </Typography>
         </div>
         <div className="section">
@@ -183,7 +187,9 @@ export default function AddEditNotification(props: AddEditNotificationProps) {
             renderInput={params => (
               <TextFieldForm
                 identifier="triggers"
-                className={`${currentNotification.triggers.length !== 0 ? 'value-selected' : 'no-value-selected'}`}
+                className={`${currentNotification.triggers.length !== 0
+                  ? 'value-selected'
+                  : 'no-value-selected'}`}
                 {...params}
                 required
                 variant="filled"
@@ -276,7 +282,11 @@ export default function AddEditNotification(props: AddEditNotificationProps) {
           </div>
           <div className="button-group">
             <Button onClick={onCancel}>Cancel</Button>
-            <Button onClick={editOrCreate} variant="contained">{isCreation() ? 'Create' : 'Save'}</Button>
+            <Button onClick={editOrCreate} variant="contained">
+              {isCreation()
+                ? 'Create'
+                : 'Save'}
+            </Button>
           </div>
         </div>
       </div>

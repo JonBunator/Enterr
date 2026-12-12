@@ -40,7 +40,9 @@ const NumberMask = forwardRef<HTMLInputElement, MaskComponentProps>(
         min={0}
         scale={0}
         inputRef={ref}
-        onAccept={(value: any) => onChange({ target: { name, value: value as string } })}
+        onAccept={(value: any) => onChange({
+          target: { name, value: value as string },
+        })}
         overwrite
       />
     )
@@ -71,20 +73,32 @@ export default function TextFieldForm(props: TextFieldFormProps) {
     }
     setErrorMessage(error)
     return error === ''
-  }, [onValidate, required, validationValue, value])
+  }, [
+    onValidate,
+    required,
+    validationValue,
+    value,
+  ])
 
   useEffect(() => {
     subscribe({ identifier, callback: validate })
     return () => {
       unsubscribe(identifier)
     }
-  }, [identifier, subscribe, unsubscribe, validate])
+  }, [
+    identifier,
+    subscribe,
+    unsubscribe,
+    validate,
+  ])
 
   return (
     <TextField
       {...otherProps}
       required={required}
-      value={numberInput ? value?.toString() : value}
+      value={numberInput
+        ? value?.toString()
+        : value}
       slotProps={numberInput
         ? {
             input: {
@@ -94,7 +108,9 @@ export default function TextFieldForm(props: TextFieldFormProps) {
           }
         : { ...slotProps }}
       onChange={event => handleChange(event)}
-      helperText={errorMessage === '' ? helperText : errorMessage}
+      helperText={errorMessage === ''
+        ? helperText
+        : errorMessage}
       error={errorMessage !== ''}
     />
   )
