@@ -193,6 +193,7 @@ export default function Activity(props: ActivityProps) {
           className="data-grid"
           rows={rows}
           columns={columns}
+          rowHeight={49}
           loading={isLoading}
           rowCount={rowCount}
           paginationMode="server"
