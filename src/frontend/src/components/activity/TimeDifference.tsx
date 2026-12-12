@@ -43,7 +43,9 @@ export default function TimeDifference(props: TimeDifferenceProps) {
       return `${diffInDays}d${suffix}`
     }
     else if (diffInHours > 0) {
-      return `${diffInHours}h${remainingMinutes > 0 ? ` ${remainingMinutes}m` : ''}${suffix}`
+      return `${diffInHours}h${remainingMinutes > 0
+        ? ` ${remainingMinutes}m`
+        : ''}${suffix}`
     }
     else {
       return `${diffInMinutes}m${suffix}`
@@ -74,7 +76,10 @@ export default function TimeDifference(props: TimeDifferenceProps) {
           </Tooltip>
         )
       : (
-          <Box sx={formattedTime === negativeDifference ? { color: 'text.secondary' } : undefined}>
+          <Box sx={formattedTime === negativeDifference
+            ? { color: 'text.secondary' }
+            : undefined}
+          >
             {formattedTime}
           </Box>
         )

@@ -46,7 +46,9 @@ export default function StatusSummary(props: StatusSummaryProps) {
                   {label}
                 </Typography>
                 <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                  {isLoading ? <Skeleton width={100} /> : count}
+                  {isLoading
+                    ? <Skeleton width={100} />
+                    : count}
                 </Typography>
               </div>
               {isSelected && (

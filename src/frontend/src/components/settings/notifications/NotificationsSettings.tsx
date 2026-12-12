@@ -127,7 +127,9 @@ export default function NotificationsSettings() {
                   </TableCell>
                   <TableCell>
                     <div className="trigger">
-                      {Array.from({ length: Math.ceil(Math.random() * 2) }).map((_, i) => (
+                      {Array.from({
+                        length: Math.ceil(Math.random() * 2),
+                      }).map((_, i) => (
                         <Skeleton key={i} variant="rounded" className="skeleton-chip" />
                       ))}
                     </div>

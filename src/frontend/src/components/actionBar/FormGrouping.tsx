@@ -71,9 +71,15 @@ export default function FormGrouping(props: FormGroupingProps) {
                 />
               </div>
             )}
-        <ResizablePanel keyProp={checked === true ? 1 : 0}>
+        <ResizablePanel keyProp={checked === true
+          ? 1
+          : 0}
+        >
           {(checked || checked === undefined) && (
-            <div className={`form-grouping-container ${column === true ? 'column' : 'row'}`}>
+            <div className={`form-grouping-container ${column === true
+              ? 'column'
+              : 'row'}`}
+            >
               {children}
             </div>
           )}

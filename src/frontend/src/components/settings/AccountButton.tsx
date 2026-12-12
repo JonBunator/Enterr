@@ -1,6 +1,7 @@
+import type React from 'react'
 import { ArrowRightEndOnRectangleIcon, UserCircleIcon } from '@heroicons/react/24/solid'
 import { Chip, ListItemIcon, ListItemText, MenuItem, MenuList, Popover } from '@mui/material'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useLogoutUser, useUserData } from '../../api/hooks'
 import { useSnackbar } from '../provider/SnackbarProvider.tsx'

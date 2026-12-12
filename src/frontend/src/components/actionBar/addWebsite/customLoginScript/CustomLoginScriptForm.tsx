@@ -161,7 +161,10 @@ export default function CustomLoginScriptForm(
               override: [completions],
               activateOnTyping: true,
             }),
-            keymap.of([{ key: 'Tab', run: acceptCompletion }, indentWithTab]),
+            keymap.of([
+              { key: 'Tab', run: acceptCompletion },
+              indentWithTab,
+            ]),
             lintError,
           ]}
         />
@@ -179,7 +182,9 @@ export default function CustomLoginScriptForm(
             size="small"
             onClick={validate}
             startIcon={
-              scriptCorrect ? <CheckIcon className="icon" /> : undefined
+              scriptCorrect
+                ? <CheckIcon className="icon" />
+                : undefined
             }
           >
             Check Syntax

@@ -1,3 +1,4 @@
+import type React from 'react'
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/16/solid'
 import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/solid'
 import {
@@ -9,7 +10,7 @@ import {
   TextField,
   Tooltip,
 } from '@mui/material'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useLoginUser } from '../../api/hooks/useUser'
 import Content from '../layout/Content.tsx'
@@ -119,7 +120,9 @@ export default function LoginPage() {
                         edge="end"
                         tabIndex={-1}
                       >
-                        {showPassword ? <EyeSlashIcon className="icon" /> : <EyeIcon className="icon" />}
+                        {showPassword
+                          ? <EyeSlashIcon className="icon" />
+                          : <EyeIcon className="icon" />}
                       </IconButton>
                     </InputAdornment>
                   ),

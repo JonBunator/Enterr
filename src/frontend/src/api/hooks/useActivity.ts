@@ -41,10 +41,16 @@ export function useActivity(
   const data: ActivityData[] = websites.map((website, index) => {
     const loginHistory = loginHistoryQueries[index]?.data ?? []
 
-    const expirationDate = website.expiration_date != null ? new Date(website.expiration_date) : undefined
+    const expirationDate = website.expiration_date != null
+      ? new Date(website.expiration_date)
+      : undefined
 
-    const lastLoginAttempt = loginHistory[0] !== undefined ? new Date(loginHistory[0]?.execution_started) : undefined
-    const nextLogin = website?.next_schedule !== null ? new Date(website?.next_schedule) : new Date(0)
+    const lastLoginAttempt = loginHistory[0] !== undefined
+      ? new Date(loginHistory[0]?.execution_started)
+      : undefined
+    const nextLogin = website?.next_schedule !== null
+      ? new Date(website?.next_schedule)
+      : new Date(0)
 
     return {
       id: website.id,

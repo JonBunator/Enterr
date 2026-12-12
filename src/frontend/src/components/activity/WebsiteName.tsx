@@ -27,8 +27,12 @@ export default function WebsiteName(props: WebsiteNameProps) {
   const [faviconFailed, setFaviconFailed] = useState(false)
 
   const parsed = parseUrl(url)
-  const host = parsed !== null ? parsed.host : null
-  const faviconSrc = parsed !== null ? `${parsed.origin}/favicon.ico` : null
+  const host = parsed !== null
+    ? parsed.host
+    : null
+  const faviconSrc = parsed !== null
+    ? `${parsed.origin}/favicon.ico`
+    : null
 
   return (
     <div className="website-name">

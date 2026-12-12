@@ -22,7 +22,9 @@ export function useLoginUser() {
     mutationFn: async ({ username, password }: { username: string, password: string }) =>
       api.loginUser(username, password),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['user'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['user'],
+      })
     },
   })
 }

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
+import type React from 'react'
 import { CheckIcon, XMarkIcon } from '@heroicons/react/24/solid'
 import { CircularProgress } from '@mui/material'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import './StatusIcon.scss'
 
@@ -46,6 +47,16 @@ export default function StatusIcon(props: StatusIconProps) {
   }, [activityStatus])
 
   return (
-    <div {...other} onClick={onClick} className={`status-icon-container ${hover === true ? 'hover' : ''} ${onClick !== undefined ? 'clickable' : ''}  ${type}`}>{icon}</div>
+    <div
+      {...other}
+      onClick={onClick}
+      className={`status-icon-container ${hover === true
+        ? 'hover'
+        : ''} ${onClick !== undefined
+        ? 'clickable'
+        : ''}  ${type}`}
+    >
+      {icon}
+    </div>
   )
 }

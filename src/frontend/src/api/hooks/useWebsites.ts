@@ -15,7 +15,12 @@ export function useWebsites(
   status?: WebsiteStatusCode,
   options?: Omit<UseQueryOptions<PaginatedResponse<Website>, AxiosError>, 'queryKey' | 'queryFn' | 'placeholderData'>,
 ) {
-  const queryKey = ['websites', 'all', `pageSize=${pageSize}`, `page=${page}`]
+  const queryKey = [
+    'websites',
+    'all',
+    `pageSize=${pageSize}`,
+    `page=${page}`,
+  ]
   if (searchTerm !== undefined && searchTerm !== '') {
     queryKey.push(`search=${searchTerm}`)
   }
@@ -87,7 +92,9 @@ export function useAddWebsite() {
   return useMutation({
     mutationFn: api.addWebsite,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['websites'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['websites'],
+      })
     },
   })
 }
@@ -99,8 +106,12 @@ export function useEditWebsite() {
       api.editWebsite(id, website),
     onSuccess: async (_data, variables) => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['websites'] }),
-        queryClient.invalidateQueries({ queryKey: ['websites', variables.id] }),
+        queryClient.invalidateQueries({
+          queryKey: ['websites'],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ['websites', variables.id],
+        }),
       ])
     },
   })
@@ -111,8 +122,12 @@ export function useDeleteWebsite() {
   return useMutation({
     mutationFn: api.deleteWebsite,
     onSuccess: async (_data, websiteId) => {
-      queryClient.removeQueries({ queryKey: ['websites', websiteId] })
-      await queryClient.invalidateQueries({ queryKey: ['websites'] })
+      queryClient.removeQueries({
+        queryKey: ['websites', websiteId],
+      })
+      await queryClient.invalidateQueries({
+        queryKey: ['websites'],
+      })
     },
   })
 }
@@ -128,7 +143,9 @@ export function useAddManualLogin() {
   return useMutation({
     mutationFn: api.addManualLogin,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['actionHistory'] })
+      await queryClient.invalidateQueries({
+        queryKey: ['actionHistory'],
+      })
     },
   })
 }

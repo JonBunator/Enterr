@@ -1,7 +1,8 @@
+import type React from 'react'
 import type { ActionHistory } from '../../api/apiModels.ts'
 import type { ActivityStatusCode } from './StatusIcon.tsx'
 import { Paper, Popover, Typography } from '@mui/material'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { FailedDetails } from '../../api/apiModels.ts'
 import ImageDialog from './ImageDialog.tsx'
 import Screenshot from './Screenshot.tsx'
@@ -83,7 +84,9 @@ export default function LoginHistoryDetails(props: LoginHistoryDetailsProps) {
 
     const customMessage = loginHistory.custom_failed_details_message
 
-    return `${message}${customMessage !== null ? ` ${customMessage}` : ''}`
+    return `${message}${customMessage !== null
+      ? ` ${customMessage}`
+      : ''}`
   }
   const open = Boolean(anchorEl)
 
@@ -99,7 +102,13 @@ export default function LoginHistoryDetails(props: LoginHistoryDetailsProps) {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        <StatusIcon hover onClick={loginHistory.screenshot_id !== null ? openImageDialog : undefined} activityStatus={loginHistory.execution_status as ActivityStatusCode} />
+        <StatusIcon
+          hover
+          onClick={loginHistory.screenshot_id !== null
+            ? openImageDialog
+            : undefined}
+          activityStatus={loginHistory.execution_status as ActivityStatusCode}
+        />
         <Popover
           className="login-history-details"
           open={open}
@@ -133,7 +142,9 @@ export default function LoginHistoryDetails(props: LoginHistoryDetailsProps) {
               </Typography>
               <Typography>
                 <b>End time: </b>
-                {loginHistory.execution_ended !== null ? new Date(loginHistory.execution_ended).toLocaleString() : 'Not finished yet'}
+                {loginHistory.execution_ended !== null
+                  ? new Date(loginHistory.execution_ended).toLocaleString()
+                  : 'Not finished yet'}
               </Typography>
               <Typography>
                 <b>Execution time: </b>
